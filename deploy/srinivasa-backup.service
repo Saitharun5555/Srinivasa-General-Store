@@ -1,0 +1,15 @@
+[Unit]
+Description=Back up Srinivasa General Store data
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/opt/srinivasa/backend/.env
+ExecStart=/bin/bash /opt/srinivasa/deploy/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/srinivasa

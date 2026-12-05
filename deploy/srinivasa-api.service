@@ -1,0 +1,22 @@
+[Unit]
+Description=Srinivasa General Store API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=srinivasa
+Group=srinivasa
+WorkingDirectory=/opt/srinivasa/backend
+EnvironmentFile=/opt/srinivasa/backend/.env
+ExecStart=/var/lib/srinivasa/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/srinivasa/uploads
+
+[Install]
+WantedBy=multi-user.target
